@@ -54,6 +54,26 @@ spec:
             cpu: 50m # testing value
           requests:
             cpu: 20m # testing value
+        # I chose testing value for readinessProbe and livenessProbe
+        # They can change after observing the app behavior 
+        readinessProbe:
+          httpGet:
+            path: /  # TODO: create a health check endpoint in the app intead of /
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 2
+          successThreshold: 1
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /   # TODO: create a health check endpoint in the app intead of /
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          timeoutSeconds: 2
+          successThreshold: 1
+          failureThreshold: 3
 --- 
 # service
 apiVersion: v1
