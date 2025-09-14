@@ -38,7 +38,7 @@ kubectl create secret generic credentials \
     --from-literal user='postgres' \
     --from-literal password='postgres' \
     --from-literal host='minimal-django-app-postgres.default.svc.cluster.local' \
-    --from-literal port='5432'
+    --from-literal port='5432' \
     -o yaml \
     --dry-run=client > credentials.encoded.yml
 
