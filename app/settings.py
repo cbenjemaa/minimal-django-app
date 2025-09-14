@@ -17,7 +17,7 @@ SECRET_KEY = 'django-insecure-=kfh60mu^jpg9c69mml0_8w(sa!9p1*t(vz9#ef@ki*vl5+18z
 # Change it to True if in debug mode
 DEBUG = True
 
-ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1']
+ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'django.iamboss.hack', 'iamboss.hack']
 
 
 # Application definition
@@ -76,7 +76,7 @@ WSGI_APPLICATION = 'app.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-
+# TODO: load those values from env variables
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
