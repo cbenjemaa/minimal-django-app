@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: minimal-django-app-postgres
+  labels:
+    app: minimal-django-app-postgres
+spec:
+  ports:
+    - port: 5432
+  selector:
+    app: minimal-django-app-postgres
+    tier: postgres
+  clusterIP: None
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pv-claim
+  labels:
+    app: minimal-django-app-postgres
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: minimal-django-app-postgres
+  labels:
+    app: minimal-django-app-postgres
+spec:
+  serviceName: "minimal-django-app-postgres"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minimal-django-app-postgres
+      tier: postgres
+  template:
+    metadata:
+      labels:
+        app: minimal-django-app-postgres
+        tier: postgres
+    spec:
+      containers:
+      - image: postgres:15
+        name: postgres
+        env:
+        # Those values are just for testing 
+        # TODO: encrypt them
+        - name: DATABASE
+          value: dvdrentals
+        - name: USER
+          value: postgres
+        - name: PASSWORD
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: superpassword
+        ports:
+        - containerPort: 5432
+          name: postgres
+        volumeMounts:
+        - name: postgres-persistent-storage
+          mountPath: /var/lib/postgres
+  volumeClaimTemplates:
+  - metadata:
+      name: postgres-persistent-storage
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Mi  # Adjust the size as needed
